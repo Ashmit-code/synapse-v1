@@ -1,0 +1,53 @@
+{
+  "name": "synapse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SYNAPSE V1 — Offline-first, real-time collaborative workspace",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c magenta,cyan \"npm run dev --workspace=@synapse/server\" \"npm run dev --workspace=@synapse/web\"",
+    "dev:server": "npm run dev --workspace=@synapse/server",
+    "dev:web": "npm run dev --workspace=@synapse/web",
+    "build": "npm run build --workspace=@synapse/shared && npm run build --workspace=@synapse/server && npm run build --workspace=@synapse/web",
+    "typecheck": "npm run typecheck --workspace=@synapse/shared && npm run typecheck --workspace=@synapse/server && npm run typecheck --workspace=@synapse/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "npm run db:generate --workspace=@synapse/server",
+    "db:migrate": "npm run db:migrate --workspace=@synapse/server",
+    "db:push": "npm run db:push --workspace=@synapse/server",
+    "db:studio": "npm run db:studio --workspace=@synapse/server",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.59.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.2",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.0",
+    "globals": "^17.14.0",
+    "jsdom": "^28.1.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^4.1.0"
+  }
+}

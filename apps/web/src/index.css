@@ -1,0 +1,333 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+
+  /* Focus-visible guardrail (DESIGN_SYSTEM.md §7) */
+  *:focus-visible {
+    outline: 2px solid var(--brand-cherry);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced-motion accessibility (MOTION_GUIDELINES.md §5) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Collaborative Document Editor Prose & Carets (DESIGN_SYSTEM.md §6.1) */
+.synapse-page-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 4px 0 32px;
+}
+
+.synapse-page-stage {
+  position: relative;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.synapse-page-sheets {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.synapse-page-sheet {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 2px 8px rgba(17, 17, 17, 0.05),
+    0 10px 28px rgba(17, 17, 17, 0.04);
+  border-radius: 2px;
+}
+
+.synapse-page-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.synapse-editor-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.synapse-page-masks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.synapse-page-gap-mask {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  background-color: var(--bg-canvas);
+  pointer-events: none;
+}
+
+.synapse-prose.ProseMirror {
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  min-height: 120px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.synapse-prose.ProseMirror > * + * {
+  margin-top: 0.7em;
+}
+
+.synapse-prose.ProseMirror h1 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.4em;
+}
+
+.synapse-prose.ProseMirror h2 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.25em;
+}
+
+.synapse-prose.ProseMirror h3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 1.1em;
+}
+
+.synapse-prose.ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--ink-muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.synapse-prose.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.synapse-prose.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.synapse-prose.ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.synapse-prose.ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.synapse-prose.ProseMirror ul[data-type='taskList'] li > label {
+  margin-top: 0.25rem;
+  user-select: none;
+}
+
+.synapse-prose.ProseMirror ul[data-type='taskList'] li > label input[type='checkbox'] {
+  accent-color: var(--brand-cherry);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.synapse-prose.ProseMirror blockquote {
+  border-left: 3px solid var(--brand-cherry);
+  background-color: var(--brand-cherry-tint);
+  padding: 0.5rem 1rem;
+  border-radius: 0 4px 4px 0;
+  color: var(--ink-primary);
+}
+
+.synapse-prose.ProseMirror code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-recessed);
+  padding: 0.125rem 0.35rem;
+  border-radius: 3px;
+}
+
+.synapse-prose.ProseMirror pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+}
+
+.synapse-prose.ProseMirror pre code {
+  background: none;
+  padding: 0;
+}
+
+.synapse-prose.ProseMirror a {
+  color: var(--brand-cherry);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Paginated Document Elements: Images, Breaks, Tables */
+.synapse-prose.ProseMirror img.synapse-image {
+  display: block;
+  max-width: 100%;
+  max-height: var(--synapse-page-content-height, 100%);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.synapse-prose.ProseMirror img.synapse-image.ProseMirror-selectednode {
+  outline: 2px solid var(--brand-cherry);
+  outline-offset: 2px;
+}
+
+.synapse-prose.ProseMirror .synapse-page-break,
+.synapse-prose.ProseMirror .synapse-section-break {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  border-top: 1px dashed var(--brand-cherry);
+  opacity: 0.7;
+  user-select: none;
+  cursor: pointer;
+}
+
+.synapse-prose.ProseMirror .synapse-section-break {
+  border-top-style: double;
+  border-top-width: 3px;
+}
+
+.synapse-prose.ProseMirror .synapse-page-break.ProseMirror-selectednode,
+.synapse-prose.ProseMirror .synapse-section-break.ProseMirror-selectednode {
+  opacity: 1;
+  background-color: var(--brand-cherry-tint);
+  border-radius: 3px;
+}
+
+.synapse-prose.ProseMirror .synapse-page-break-label,
+.synapse-prose.ProseMirror .synapse-section-break-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-cherry);
+  background-color: var(--bg-surface);
+  padding: 0 8px;
+}
+
+/* Editable Tables: border-collapse: separate so pagination spacers never bleed background */
+.synapse-prose.ProseMirror table.synapse-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+
+.synapse-prose.ProseMirror table.synapse-table th,
+.synapse-prose.ProseMirror table.synapse-table td {
+  padding: 6px 8px;
+  vertical-align: top;
+  box-shadow: inset 0 0 0 0.5px var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-width: 48px;
+}
+
+.synapse-prose.ProseMirror table.synapse-table th {
+  background-color: var(--bg-canvas);
+  font-weight: 600;
+}
+
+.synapse-prose.ProseMirror table.synapse-table .selectedCell {
+  background-color: var(--brand-cherry-tint);
+}
+
+/* Zero-flicker pagination measurement mode */
+.synapse-prose.ProseMirror.pm-measuring .pm-page-spacer {
+  display: none !important;
+}
+
+.synapse-prose.ProseMirror.pm-measuring [data-pm-row-break='true'],
+.synapse-prose.ProseMirror.pm-measuring [data-pm-item-break='true'] {
+  border-top-width: 0 !important;
+}
+
+/* Collaborator Caret & Label (DESIGN_SYSTEM.md §2.4 & §6.1) */
+.collaboration-carets__caret {
+  border-left: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-carets__label {
+  border-radius: 3px 3px 3px 0;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 5px;
+  position: absolute;
+  top: -1.35em;
+  left: -1px;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 10;
+}

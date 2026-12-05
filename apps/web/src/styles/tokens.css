@@ -1,0 +1,76 @@
+@theme {
+  /* Core 60 / 30 / 10 Palette (DEC-010) */
+  --color-alabaster: #f3f3e7;
+  --color-paper: #fafbf5;
+  --color-stone: #e8e8d8;
+
+  --color-cherry: #890149;
+  --color-cherry-hover: #6e013b;
+  --color-cherry-active: #56012e;
+  --color-cherry-tint: #f6e6ee;
+
+  --color-ink: #111111;
+  --color-ink-secondary: #4a4a42;
+  --color-ink-muted: #5c5c52;
+  --color-border-subtle: #d2d2bf;
+
+  /* Semantic Status Tokens (DEC-012) */
+  --color-status-online-fg: #1f5e3b;
+  --color-status-online-bg: #e4efe8;
+  --color-status-syncing-fg: #7a4b00;
+  --color-status-syncing-bg: #f7eedb;
+  --color-status-offline-fg: #3f3f38;
+  --color-status-offline-bg: #e5e5d8;
+  --color-status-warning-fg: #8a3b12;
+  --color-status-warning-bg: #f6e8e0;
+  --color-status-error-fg: #9e1c24;
+  --color-status-error-bg: #f8e5e6;
+
+  /* Typography (DEC-011) */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Border Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+}
+
+:root {
+  --bg-canvas: #f3f3e7;
+  --bg-surface: #fafbf5;
+  --bg-recessed: #e8e8d8;
+
+  --brand-cherry: #890149;
+  --brand-cherry-hover: #6e013b;
+  --brand-cherry-active: #56012e;
+  --brand-cherry-tint: #f6e6ee;
+
+  --ink-primary: #111111;
+  --ink-secondary: #4a4a42;
+  --ink-muted: #5c5c52;
+  --border-subtle: #d2d2bf;
+  --ink-on-cherry: #ffffff;
+
+  --status-online-fg: #1f5e3b;
+  --status-online-bg: #e4efe8;
+  --status-syncing-fg: #7a4b00;
+  --status-syncing-bg: #f7eedb;
+  --status-offline-fg: #3f3f38;
+  --status-offline-bg: #e5e5d8;
+  --status-warning-fg: #8a3b12;
+  --status-warning-bg: #f6e8e0;
+  --status-error-fg: #9e1c24;
+  --status-error-bg: #f8e5e6;
+
+  /* Motion Timing Tokens (MOTION_GUIDELINES.md) */
+  --motion-instant: 80ms;
+  --motion-fast: 140ms;
+  --motion-normal: 220ms;
+  --motion-deliberate: 300ms;
+  --motion-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-overlay: 0 8px 24px -4px rgba(17, 17, 17, 0.08), 0 0 0 1px rgba(17, 17, 17, 0.08);
+}
